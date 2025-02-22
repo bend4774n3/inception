@@ -6,6 +6,8 @@ ARG DB_NAME \
 
 RUN apk update && apk add --no-cache mariadb mariadb-client
 
+RUN apk add libxml2-dev mariadb-dev php8-mysqli php8-pdo php8-pdo_mysql
+
 RUN mkdir /var/run/mysqld; \
     chmod 777 /var/run/mysqld; \
     { echo '[mysqld]'; \

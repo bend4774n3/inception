@@ -4,7 +4,7 @@ services:
   adminer:
     build:
       context: .
-      dockerfile: requirements/adminer/Dockerfile
+      dockerfile: requirements/bonus/adminer/Dockerfile
     container_name: adminer
     depends_on:
       - mariadb
@@ -43,11 +43,11 @@ services:
     container_name: mariadb
     ports:
       - "3306:3306"
-    networks:
-      - inception
     volumes:
       - db-volume:/var/lib/mysql
     restart: always
+    networks:
+      - inception
 
   wordpress:
     build:

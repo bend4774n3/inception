@@ -2,7 +2,7 @@ NAME = inception
 all:
 	@printf "Launch configuration ${NAME}...\n"
 	@bash srcs/requirements/wordpress/tools/make_dir.sh
-	@docker-compose -f ./srcs/docker-compose.yml --env-file srcs/.env up -d
+	@docker-compose -f ./srcs/docker-compose.yml --env-file srcs/.env up --build -d
 
 build:
 	@printf "Building configuration ${NAME}...\n"
