@@ -5,9 +5,7 @@ ARG DB_NAME \
     DB_PASS
 
 RUN apk update && apk add --no-cache mariadb mariadb-client
-
 RUN apk add libxml2-dev mariadb-dev php8-mysqli php8-pdo php8-pdo_mysql
-
 RUN mkdir /var/run/mysqld; \
     chmod 777 /var/run/mysqld; \
     { echo '[mysqld]'; \
@@ -17,7 +15,6 @@ RUN mkdir /var/run/mysqld; \
     } | tee  /etc/my.cnf.d/docker.cnf; \
     sed -i "s|skip-networking|skip-networking=0|g" \
       /etc/my.cnf.d/mariadb-server.cnf
-
 RUN mysql_install_db --user=mysql --datadir=/var/lib/mysql
 
 EXPOSE 3306
