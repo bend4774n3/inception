@@ -1,25 +1,15 @@
-FROM alpine:3.16
+FROM debian:bullseye
 
-ARG DB_NAME \
-    DB_USER \
-    DB_PASS
+RUN apt-get -o Acquire::Check-Valid-Until=false update && \
+    apt-get install -y mariadb-server && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
 
-RUN apk update && apk add --no-cache mariadb mariadb-client
-RUN apk add libxml2-dev mariadb-dev php8-mysqli php8-pdo php8-pdo_mysql
-RUN mkdir /var/run/mysqld; \
-    chmod 777 /var/run/mysqld; \
-    { echo '[mysqld]'; \
-      echo 'skip-host-cache'; \
-      echo 'skip-name-resolve'; \
-      echo 'bind-address=0.0.0.0'; \
-    } | tee  /etc/my.cnf.d/docker.cnf; \
-    sed -i "s|skip-networking|skip-networking=0|g" \
-      /etc/my.cnf.d/mariadb-server.cnf
-RUN mysql_install_db --user=mysql --datadir=/var/lib/mysql
+COPY conf/my.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
+
+COPY tools/setup.sh /tmp/setup.sh
+
+RUN chmod +x /tmp/setup.sh
 
 EXPOSE 3306
 
-COPY requirements/mariadb/conf/create_db.sh .
-RUN sh create_db.sh && rm create_db.sh
-USER mysql
-CMD ["/usr/bin/mysqld", "--skip-log-error"]
+ENTRYPOINT ["/tmp/setup.sh"]
